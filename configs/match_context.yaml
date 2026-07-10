@@ -1,0 +1,42 @@
+# Match context for this specific game. Swap this file per match.
+#
+# IMPORTANT: player rosters below are used ONLY for scene-setting narrative
+# flavor (e.g. "this is a Clasico between Barcelona and Real Madrid") - the
+# system never attributes a specific detected event to a named player,
+# because we have no jersey-number recognition. Tracking IDs are not linked
+# to names. Doing so would mean inventing which player did what, which is
+# exactly the kind of hallucination the commentary system is designed to
+# avoid. See README "Known Limitations" for what real player ID would need.
+
+competition: "El Clasico"
+
+teams:
+  - name: "Barcelona"
+    kit_signature: "colored"     # blaugrana red/blue stripes -> not white/bright
+    lineup:
+      - { number: 1,  position: GK, note: "Ter Stegen" }
+      - { number: 20, position: DF, note: "Sergi Roberto" }
+      - { number: 3,  position: DF, note: "Pique" }
+      - { number: 23, position: DF, note: "Umtiti" }
+      - { number: 18, position: DF, note: "Jordi Alba" }
+      - { number: 4,  position: MF, note: "Rakitic" }
+      - { number: 5,  position: MF, note: "Busquets" }
+      - { number: 8,  position: MF, note: "Iniesta" }
+      - { number: 10, position: FW, note: "Messi" }
+      - { number: 9,  position: FW, note: "Suarez" }
+      - { number: 17, position: FW, note: "Alcacer (sub 70' by Andre Gomes #21)" }
+
+  - name: "Real Madrid"
+    kit_signature: "white"
+    lineup:
+      - { number: 1,  position: GK, note: "Navas" }
+      - { number: 2,  position: DF, note: "Carvajal" }
+      - { number: 6,  position: DF, note: "Nacho" }
+      - { number: 4,  position: DF, note: "Sergio Ramos" }
+      - { number: 12, position: DF, note: "Marcelo" }
+      - { number: 14, position: MF, note: "Casemiro (sub 70' by Kovacic #16)" }
+      - { number: 19, position: MF, note: "Modric" }
+      - { number: 8,  position: MF, note: "Kroos" }
+      - { number: 11, position: FW, note: "Bale (sub 39' by Asensio #20)" }
+      - { number: 7,  position: FW, note: "Ronaldo" }
+      - { number: 9,  position: FW, note: "Benzema (sub 82' by James Rodriguez #10)" }

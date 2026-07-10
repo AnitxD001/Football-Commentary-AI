@@ -1,0 +1,51 @@
+# Football Commentary AI - config
+
+video:
+  path: "football_test.mp4"     # drop your highlight clip here (project root)
+  sample_every_n_frames: 3      # process every Nth frame (speed/accuracy tradeoff)
+  max_frames: null              # null = process whole video
+
+vision:
+  weights: "models/yolo11n.pt"  # COCO-pretrained YOLO11 nano (person + sports ball)
+  conf_threshold: 0.35
+  ball_conf_threshold: 0.15     # ball is small/blurry in broadcast footage - lower bar, more recall
+  imgsz: 640                    # inference resolution; drop to 480/384 for speed on slow CPUs
+  person_class_id: 0
+  ball_class_id: 32
+  # Dedicated tiled ball detection (vision/ball_detector.py). Splitting the
+  # frame and running detection per-tile at full resolution roughly
+  # quadruples ball recall vs single full-frame detection (measured: 15% ->
+  # 55-58% on real broadcast footage). 1x2 (left/right halves) is the
+  # measured speed/recall sweet spot; use 2x2 for a further recall bump if
+  # you have the CPU/GPU budget (costs ~2x more time).
+  ball_tile_rows: 1
+  ball_tile_cols: 2
+  ball_max_miss_frames: 4       # frames to linearly extrapolate ball position when undetected
+
+tracking:
+  tracker: "bytetrack.yaml"     # ultralytics built-in ByteTrack config
+
+pitch:
+  # Simplified zone mapping (no manual homography calibration needed).
+  # Frame width is split into thirds (defensive/middle/attacking) per team's
+  # attacking direction, which is auto-estimated from average team position.
+  thirds: 3
+
+events:
+  possession_switch_min_frames: 5   # debounce noisy possession flips
+  shot_speed_threshold: 28.0        # px/frame ball speed towards goal to call "shot"
+  dangerous_zone_fraction: 0.20     # last 20% of pitch length = "final third"
+
+commentary:
+  # LLM backend for prose generation. If no API key is found in the
+  # environment, the system falls back to high-quality template commentary
+  # so the pipeline always runs end-to-end.
+  provider: "groq"            # "groq" | "anthropic" | "none"
+  # Best Meta model on Groq's PRODUCTION tier right now. Llama 4 Maverick
+  # was deprecated by Groq; Llama 4 Scout still exists but only as a preview
+  # model that can be pulled with no notice - swap to
+  # "meta-llama/llama-4-scout-17b-16e-instruct" if you want to try it anyway.
+  model: "llama-3.3-70b-versatile"
+  max_tokens: 80
+  memory_size: 20              # last N commentary lines kept to avoid repetition
+  min_priority_to_speak: 4     # events below this priority are silently logged
